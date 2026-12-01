@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style_dash.css">
+
+    <title>Dashboard FluxLog</title>
+</head>
+
+<body>
+
+    <header class="header">
+        <img src="./assets/logo-fluxlog-dashboard.png" alt="FluxLog">
+
+        <button type="button" class="btn-sair" onclick="limparSessao()">
+            Sair
+        </button>
+    </header>
+
+    <main>
+
+        <!-- MENU LATERAL -->
+
+        <div class="menu">
+            <span>GERAL</span>
+
+            <nav>
+                <a href="./mercados.html" id="menu_operacoes">Operações Diárias 24h</a>
+                <a href="./dashboard.html" class="active">Setores do Mercado</a>
+                <a href="./historico.html">Gráficos</a>
+            </nav>
+        </div>
+
+        <!-- CONTEÚDO DA DASHBOARD -->
+
+        <div class="dash-kpis dashboard-ocorrencias">
+
+            <!-- TÍTULO E BOTÃO DE EDIÇÃO -->
+
+            <div class="dashboard-topo">
+
+                <div class="title-subtitle">
+
+                    <h1 id="titulo_dashboard">
+                        Olá, Gestor!
+                    </h1>
+
+                    <span>
+                        Acompanhe as ocorrências de congestionamento
+                        finalizadas hoje nos setores do estoque.
+                    </span>
+
+                    <span class="dashboard-data" id="data_dashboard">
+                        Visão diária
+                    </span>
+
+                </div>
+
+                <button class="btn-editar-limites" onclick="abrirModalLimites()">
+                    Editar limites
+                </button>
+
+            </div>
+
+            <!-- INDICADORES -->
+
+            <div class="kpis">
+
+                <!-- KPI PROLONGADO -->
+
+                <div class="kpi-01 kpi-status">
+
+                    <div class="kpi-faixa faixa-congestionado"></div>
+
+                    <div class="kpi-status-info">
+
+                        <span class="kpi-titulo">
+                            Congestionamento prolongado
+                        </span>
+
+                        <strong class="kpi-valor valor-prolongado" id="kpi_count_congestionado">
+                            —
+                        </strong>
+
+                        <span class="kpi-descricao">
+                            Congestionamentos com duração superior
+                            ao limite definido para o setor.
+                        </span>
+
+                    </div>
+
+                    <div class="kpi-contagem">
+                        Ocorrências finalizadas hoje
+                    </div>
+
+                </div>
+
+                <!-- KPI ATENÇÃO -->
+
+                <div class="kpi-01 kpi-status">
+
+                    <div class="kpi-faixa faixa-atencao"></div>
+
+                    <div class="kpi-status-info">
+
+                        <span class="kpi-titulo">
+                            Atenção ao congestionamento
+                        </span>
+
+                        <strong class="kpi-valor valor-atencao" id="kpi_count_atencao">
+                            —
+                        </strong>
+
+                        <span class="kpi-descricao">
+                            Congestionamentos com duração próxima
+                            ou igual ao limite definido para o setor.
+                        </span>
+
+                    </div>
+
+                    <div class="kpi-contagem">
+                        Ocorrências finalizadas hoje
+                    </div>
+
+                </div>
+
+                <!-- KPI NORMAL -->
+
+                <div class="kpi-01 kpi-status">
+
+                    <div class="kpi-faixa faixa-normal"></div>
+
+                    <div class="kpi-status-info">
+
+                        <span class="kpi-titulo">
+                            Normal
+                        </span>
+
+                        <strong class="kpi-valor valor-normal" id="kpi_count_normal">
+                            —
+                        </strong>
+
+                        <span class="kpi-descricao">
+                            Congestionamentos com duração inferior
+                            à faixa de atenção definida para o setor.
+                        </span>
+
+                    </div>
+
+                    <div class="kpi-contagem">
+                        Ocorrências finalizadas hoje
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COLUNAS DE OCORRÊNCIAS -->
+
+            <div class="sector-state">
+
+                <!-- OCORRÊNCIAS PROLONGADAS -->
+
+                <div class="kpi-states">
+
+                    <h3>Prolongados</h3>
+
+                    <div id="div_ocorrencias_prolongadas">
+
+                        <span class="mensagem-ocorrencias">
+                            Aguardando dados da API.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- OCORRÊNCIAS EM ATENÇÃO -->
+
+                <div class="kpi-states">
+
+                    <h3>Atenção</h3>
+
+                    <div id="div_ocorrencias_atencao">
+
+                        <span class="mensagem-ocorrencias">
+                            Aguardando dados da API.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- OCORRÊNCIAS NORMAIS -->
+
+                <div class="kpi-states">
+
+                    <h3>Normal</h3>
+
+                    <div id="div_ocorrencias_normais">
+
+                        <span class="mensagem-ocorrencias">
+                            Aguardando dados da API.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DE EDIÇÃO DOS LIMITES -->
+
+    <div class="modal" id="modal_limites">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Editar limite de congestionamento</h2>
+
+                    <p>
+                        Personalize o limite de congestionamento
+                        de um setor do estoque.
+                    </p>
+
+                </div>
+
+                <button class="btn-fechar" onclick="fecharModalLimites()">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="formulario">
+
+                <!-- SELEÇÃO DO SETOR -->
+
+                <label for="select_setor">
+                    Setor
+                </label>
+
+                <select id="select_setor" onchange="exibirParametroSetor()">
+
+                    <option value="" selected disabled>
+                        Selecione um setor
+                    </option>
+
+                </select>
+
+                <!-- INFORMAÇÕES DO PARÂMETRO -->
+
+                <div class="parametro-atual">
+
+                    <div class="parametro-info">
+
+                        <span>Limite vigente</span>
+
+                        <strong id="limite_vigente">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="parametro-info">
+
+                        <span>Limite automático calculado</span>
+
+                        <strong id="limite_automatico">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="parametro-info">
+
+                        <span>Origem do limite vigente</span>
+
+                        <strong id="origem_limite">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="parametro-info">
+
+                        <span>Período de referência</span>
+
+                        <strong id="periodo_referencia">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="parametro-info">
+
+                        <span>Próximo recálculo automático</span>
+
+                        <strong id="proximo_recalculo">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- NOVO LIMITE -->
+
+                <label>Novo limite de congestionamento</label>
+
+                <div class="campos-limite">
+
+                    <div class="campo-tempo">
+
+                        <label for="ipt_minutos">Minutos</label>
+
+                        <input type="number" id="ipt_minutos" min="0" step="1" placeholder="Minutos"
+                            oninput="atualizarPrevia()">
+
+                    </div>
+
+                    <div class="campo-tempo">
+
+                        <label for="ipt_segundos">Segundos</label>
+
+                        <input type="number" id="ipt_segundos" min="0" max="59" step="1" placeholder="Segundos"
+                            oninput="atualizarPrevia()">
+
+                    </div>
+
+                </div>
+
+                <!-- PRÉVIA DAS CLASSIFICAÇÕES -->
+
+                <div class="previa-faixas">
+
+                    <h4>Prévia das novas faixas</h4>
+
+                    <div class="faixa-previa previa-prolongado">
+
+                        <strong>Prolongado</strong>
+
+                        <span id="previa_prolongado">—</span>
+
+                    </div>
+
+                    <div class="faixa-previa previa-atencao">
+
+                        <strong>Atenção</strong>
+
+                        <span id="previa_atencao">—</span>
+
+                    </div>
+
+                    <div class="faixa-previa previa-normal">
+
+                        <strong>Normal</strong>
+
+                        <span id="previa_normal">—</span>
+
+                    </div>
+
+                </div>
+
+                <span class="observacao-limites">
+                    Somente congestionamentos com duração superior
+                    a dois minutos são registrados.
+                </span>
+
+                <div class="aviso-limites">
+
+                    A alteração será aplicada às ocorrências de hoje
+                    e permanecerá vigente até o próximo recálculo
+                    automático ou uma nova edição manual.
+
+                    As ocorrências dos dias anteriores serão preservadas.
+
+                </div>
+
+            </div>
+
+            <!-- BOTÕES DO MODAL -->
+
+            <div class="modal-footer">
+
+                <button class="btn-cancelar" onclick="fecharModalLimites()">
+                    Cancelar
+                </button>
+
+                <button class="btn-confirmar" id="btn_salvar_limite" onclick="salvarLimite()" disabled>
+                    Salvar alteração
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./js/sessao.js"></script>
+
+    <script>
+
+        // VALIDAR SESSÃO DO USUÁRIO
+
+        validarSessao();
+
+        // IDENTIFICAR O MERCADO DA DASHBOARD
+
+        var idEmpresa = Number(sessionStorage.ID_EMPRESA);
+        var tipoUsuario = sessionStorage.TIPO_USUARIO;
+
+        // CONTROLAR AS OPÇÕES DO MENU LATERAL
+
+        if (tipoUsuario != "adm") {
+
+            menu_operacoes.style.display = "none";
+
+        }
+
+        let nomeMercado = "";
+
+        // ADMINISTRADOR
+
+        if (tipoUsuario == "adm") {
+
+            if (sessionStorage.mercadoSelecionado) {
+
+                idEmpresa = Number(sessionStorage.mercadoSelecionado);
+
+                nomeMercado =
+                    sessionStorage.mercadoSelecionadoNome;
+            }
+        }
+
+        // MOSTRAR O NOME DO MERCADO
+
+        if (nomeMercado) {
+
+            document.getElementById("titulo_dashboard").textContent =
+                nomeMercado;
+
+        } else {
+
+            fetch(`/empresas/buscar/${idEmpresa}`, {
+                method: "GET"
+            })
+                .then(function (resposta) {
+
+                    if (resposta.ok) {
+
+                        resposta.json().then(function (dados) {
+
+                            if (dados.length > 0) {
+
+                                document.getElementById("titulo_dashboard").textContent =
+                                    dados[0].nome_fantasia;
+                            }
+                        });
+                    }
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                });
+        }
+
+        // ABRIR MODAL DE EDIÇÃO DOS LIMITES
+
+        function abrirModalLimites() {
+
+            limite_vigente.innerHTML = "—";
+            limite_automatico.innerHTML = "—";
+            origem_limite.innerHTML = "—";
+            periodo_referencia.innerHTML = "—";
+            proximo_recalculo.innerHTML = "—";
+
+            ipt_minutos.value = "";
+            ipt_segundos.value = "";
+
+            previa_prolongado.innerHTML = "—";
+            previa_atencao.innerHTML = "—";
+            previa_normal.innerHTML = "—";
+
+            btn_salvar_limite.disabled = true;
+
+            modal_limites.style.display = "flex";
+
+            buscarParametros();
+        }
+
+        // FECHAR MODAL DE EDIÇÃO DOS LIMITES
+
+        function fecharModalLimites() {
+            modal_limites.style.display = "none";
+        }
+
+        var parametrosSetores = [];
+
+        function buscarKpis() {
+
+            fetch(`/dashboard/kpis/${idEmpresa}`, {
+                method: "GET"
+            }).then(function (resposta) {
+
+                if (resposta.ok) {
+
+                    resposta.json().then(function (dados) {
+
+                        kpi_count_congestionado.innerHTML = 0;
+                        kpi_count_atencao.innerHTML = 0;
+                        kpi_count_normal.innerHTML = 0;
+
+                        var contador = 0;
+
+                        while (contador < dados.length) {
+
+                            if (dados[contador].classificacao == "prolongado") {
+
+                                kpi_count_congestionado.innerHTML =
+                                    dados[contador].quantidade;
+
+                            } else if (dados[contador].classificacao == "atencao") {
+
+                                kpi_count_atencao.innerHTML =
+                                    dados[contador].quantidade;
+
+                            } else if (dados[contador].classificacao == "normal") {
+
+                                kpi_count_normal.innerHTML =
+                                    dados[contador].quantidade;
+                            }
+
+                            contador++;
+                        }
+                    });
+
+                } else {
+
+                    console.log("Erro ao buscar os KPIs.");
+                }
+
+            }).catch(function (erro) {
+
+                console.log(erro);
+            });
+        }
+
+        function formatarDuracao(segundos) {
+
+            var minutos = (segundos - segundos % 60) / 60;
+            var segundosRestantes = segundos % 60;
+
+            return `${minutos}min ${segundosRestantes}s`;
+        }
+
+        function formatarDataHora(dataHora) {
+
+            var data = new Date(dataHora);
+
+            return `${data.toLocaleDateString("pt-BR")} às ${data.toLocaleTimeString("pt-BR")}`;
+        }
+
+        function formatarData(dataRecebida) {
+
+            var data = new Date(dataRecebida);
+
+            return data.toLocaleDateString("pt-BR");
+        }
+
+
+        function buscarOcorrencias() {
+
+            fetch(`/dashboard/ocorrencias/${idEmpresa}`, {
+                method: "GET"
+            }).then(function (resposta) {
+
+                if (resposta.ok) {
+
+                    resposta.json().then(function (dados) {
+
+                        renderizarOcorrencias(dados);
+
+                    });
+
+                } else {
+
+                    console.log("Erro ao buscar as ocorrências.");
+                }
+
+            }).catch(function (erro) {
+
+                console.log(erro);
+            });
+        }
+
+
+        function renderizarOcorrencias(dados) {
+
+            div_ocorrencias_prolongadas.innerHTML = "";
+            div_ocorrencias_atencao.innerHTML = "";
+            div_ocorrencias_normais.innerHTML = "";
+
+            var contador = 0;
+
+            while (contador < dados.length) {
+
+                var ocorrencia = dados[contador];
+
+                var classeCard = "";
+                var origem = "";
+                var periodoReferencia = "";
+
+                if (ocorrencia.classificacao == "prolongado") {
+
+                    classeCard = "sector-danger";
+
+                } else if (ocorrencia.classificacao == "atencao") {
+
+                    classeCard = "sector-attention";
+
+                } else if (ocorrencia.classificacao == "normal") {
+
+                    classeCard = "sector-normal";
+                }
+
+                if (ocorrencia.tipo_parametro == "automatico") {
+
+                    origem = "Automático";
+
+                    periodoReferencia = `
+                ${formatarData(ocorrencia.data_inicio_referencia)}
+                a
+                ${formatarData(ocorrencia.data_fim_referencia)}
+            `;
+
+                } else if (ocorrencia.tipo_parametro == "manual") {
+
+                    origem = "Manual";
+                    periodoReferencia = "Limite definido pelo gestor.";
+
+                } else {
+
+                    origem = "Inicial";
+                    periodoReferencia = "Primeiros 30 dias de monitoramento.";
+                }
+
+                var card = `
+            <div class="${classeCard}">
+
+                <h4 class="state-title">
+                    ${ocorrencia.setor}
+                </h4>
+
+                <span class="ocorrencia-corredor">
+                    ${ocorrencia.rua}
+                </span>
+
+                <div class="ocorrencia-duracao">
+
+                    <span>Duração da ocorrência</span>
+
+                    <strong>
+                        ${formatarDuracao(ocorrencia.duracao_segundos)}
+                    </strong>
+
+                </div>
+
+                <div class="ocorrencia-detalhes">
+
+                    <span>
+                        <b>Início:</b>
+                        ${formatarDataHora(ocorrencia.data_hora_inicio)}
+                    </span>
+
+                    <span>
+                        <b>Encerramento:</b>
+                        ${formatarDataHora(ocorrencia.data_hora_fim)}
+                    </span>
+
+                </div>
+
+                <div class="ocorrencia-referencia">
+
+                    <span>Limite de congestionamento</span>
+
+                    <strong>
+                        ${formatarDuracao(ocorrencia.limite_congestionamento)}
+                    </strong>
+
+                    <span class="ocorrencia-origem">
+                        Origem: ${origem}
+                    </span>
+
+                    <span class="ocorrencia-origem">
+                        ${periodoReferencia}
+                    </span>
+
+                </div>
+
+            </div>
+        `;
+
+                if (ocorrencia.classificacao == "prolongado") {
+
+                    div_ocorrencias_prolongadas.innerHTML += card;
+
+                } else if (ocorrencia.classificacao == "atencao") {
+
+                    div_ocorrencias_atencao.innerHTML += card;
+
+                } else if (ocorrencia.classificacao == "normal") {
+
+                    div_ocorrencias_normais.innerHTML += card;
+                }
+
+                contador++;
+            }
+
+            if (div_ocorrencias_prolongadas.innerHTML == "") {
+
+                div_ocorrencias_prolongadas.innerHTML = `
+            <span class="mensagem-ocorrencias">
+                Nenhuma ocorrência prolongada hoje.
+            </span>
+        `;
+            }
+
+            if (div_ocorrencias_atencao.innerHTML == "") {
+
+                div_ocorrencias_atencao.innerHTML = `
+            <span class="mensagem-ocorrencias">
+                Nenhuma ocorrência em atenção hoje.
+            </span>
+        `;
+            }
+
+            if (div_ocorrencias_normais.innerHTML == "") {
+
+                div_ocorrencias_normais.innerHTML = `
+            <span class="mensagem-ocorrencias">
+                Nenhuma ocorrência normal hoje.
+            </span>
+        `;
+            }
+        }
+
+
+        function buscarParametros() {
+
+            select_setor.innerHTML = `
+        <option value="" selected disabled>
+            Selecione um setor
+        </option>
+    `;
+
+            fetch(`/dashboard/parametros/${idEmpresa}`, {
+                method: "GET"
+            }).then(function (resposta) {
+
+                if (resposta.ok) {
+
+                    resposta.json().then(function (dados) {
+
+                        parametrosSetores = dados;
+
+                        var contador = 0;
+
+                        while (contador < dados.length) {
+
+                            select_setor.innerHTML += `
+                        <option value="${dados[contador].id_setor}">
+                            ${dados[contador].setor}
+                        </option>
+                    `;
+
+                            contador++;
+                        }
+                    });
+
+                } else {
+
+                    console.log("Erro ao buscar os parâmetros.");
+                }
+
+            }).catch(function (erro) {
+
+                console.log(erro);
+            });
+        }
+
+
+
+        function exibirParametroSetor() {
+
+            var idSetor = Number(select_setor.value);
+            var contador = 0;
+
+            while (contador < parametrosSetores.length) {
+
+                var parametro = parametrosSetores[contador];
+
+                if (parametro.id_setor == idSetor) {
+
+                    limite_vigente.innerHTML =
+                        formatarDuracao(parametro.tempo_prolongado_segundos);
+
+                    // ORIGEM DO LIMITE VIGENTE
+
+                    if (parametro.tipo_parametro == "automatico") {
+
+                        origem_limite.innerHTML = "Automático";
+
+                    } else if (parametro.tipo_parametro == "manual") {
+
+                        origem_limite.innerHTML = "Manual";
+
+                    } else {
+
+                        origem_limite.innerHTML = "Inicial";
+
+                    }
+
+                    // ÚLTIMO LIMITE AUTOMÁTICO
+
+                    if (parametro.ultimo_limite_automatico != null) {
+
+                        limite_automatico.innerHTML =
+                            formatarDuracao(parametro.ultimo_limite_automatico);
+
+                        periodo_referencia.innerHTML = `
+                    ${formatarData(parametro.inicio_referencia_automatica)}
+                    a
+                    ${formatarData(parametro.fim_referencia_automatica)}
+                `;
+
+                    } else {
+
+                        limite_automatico.innerHTML = "Ainda não calculado";
+
+                        periodo_referencia.innerHTML =
+                            "Ainda não disponível";
+
+                    }
+
+                    // PRÓXIMO RECÁLCULO
+
+                    if (parametro.proximo_recalculo != null) {
+
+                        proximo_recalculo.innerHTML =
+                            formatarData(parametro.proximo_recalculo);
+
+                    } else {
+
+                        proximo_recalculo.innerHTML = "—";
+
+                    }
+
+                    // LIMPEZA DOS CAMPOS
+
+                    ipt_minutos.value = "";
+                    ipt_segundos.value = "";
+
+                    previa_prolongado.innerHTML = "—";
+                    previa_atencao.innerHTML = "—";
+                    previa_normal.innerHTML = "—";
+
+                    btn_salvar_limite.disabled = true;
+
+                    return;
+                }
+
+                contador++;
+            }
+        }
+
+
+        function atualizarPrevia() {
+
+            var minutos = Number(ipt_minutos.value);
+            var segundos = Number(ipt_segundos.value);
+
+            var novoLimite = minutos * 60 + segundos;
+            var novaAtencao = novoLimite - 180;
+
+            if (select_setor.value == "" ||
+                ipt_minutos.value == "" ||
+                ipt_segundos.value == "" ||
+                minutos < 0 ||
+                segundos < 0 ||
+                segundos > 59 ||
+                minutos % 1 != 0 ||
+                segundos % 1 != 0 ||
+                novoLimite <= 0 ||
+                novoLimite > 2147483647) {
+
+
+                previa_prolongado.innerHTML = "—";
+                previa_atencao.innerHTML = "—";
+                previa_normal.innerHTML = "—";
+
+                btn_salvar_limite.disabled = true;
+
+
+                return;
+            }
+
+            previa_prolongado.innerHTML =
+                `Acima de ${formatarDuracao(novoLimite)}`;
+
+            if (novoLimite <= 120) {
+
+                previa_atencao.innerHTML =
+                    "Nenhuma ocorrência registrável";
+
+            } else if (novaAtencao <= 120) {
+
+                previa_atencao.innerHTML =
+                    `Acima de 2min até ${formatarDuracao(novoLimite)}`;
+
+            } else {
+
+                previa_atencao.innerHTML =
+                    `De ${formatarDuracao(novaAtencao)}
+            até ${formatarDuracao(novoLimite)}`;
+            }
+
+            if (novaAtencao <= 121) {
+
+                previa_normal.innerHTML =
+                    "Nenhuma ocorrência registrável";
+
+            } else {
+
+                previa_normal.innerHTML =
+                    `Abaixo de ${formatarDuracao(novaAtencao)}`;
+            }
+
+            btn_salvar_limite.disabled = false;
+
+        }
+
+
+        function salvarLimite() {
+
+            atualizarPrevia();
+
+            if (btn_salvar_limite.disabled == true) {
+                return;
+            }
+
+            var idSetor = Number(select_setor.value);
+            var minutos = Number(ipt_minutos.value);
+            var segundos = Number(ipt_segundos.value);
+
+            var novoLimite = minutos * 60 + segundos;
+
+            btn_salvar_limite.disabled = true;
+
+            fetch(`/dashboard/alterarLimite/${idEmpresa}`, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    idSetorServer: idSetor,
+                    novoLimiteServer: novoLimite
+                })
+
+            }).then(function (resposta) {
+
+                if (resposta.ok) {
+
+                    alert("Limite atualizado com sucesso!");
+
+                    fecharModalLimites();
+
+                    buscarKpis();
+                    buscarOcorrencias();
+
+                } else {
+
+                    alert("Erro ao atualizar o limite. Verifique o banco de dados antes de tentar novamente.");
+
+                    console.log(resposta);
+                }
+
+            }).catch(function (erro) {
+
+                console.log(erro);
+
+                alert("Não foi possível confirmar a alteração. Verifique o banco de dados.");
+            });
+        }
+
+        // CARREGAMENTO INICIAL E ATUALIZAÇÃO AUTOMÁTICA
+
+        if (validarSessao()) {
+
+            data_dashboard.innerHTML =
+                `Visão diária — ${new Date().toLocaleDateString("pt-BR")}`;
+
+            buscarKpis();
+            buscarOcorrencias();
+
+            setInterval(function () {
+
+                if (validarSessao()) {
+
+                    data_dashboard.innerHTML =
+                        `Visão diária — ${new Date().toLocaleDateString("pt-BR")}`;
+
+                    buscarKpis();
+                    buscarOcorrencias();
+
+                }
+
+            }, 10000);
+        }
+
+
+    </script>
+
+</body>
+
+</html>
